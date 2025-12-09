@@ -1,29 +1,27 @@
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import laravel from 'laravel-vite-plugin'
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import vue from '@vitejs/plugin-vue';
+import vuetify from 'vite-plugin-vuetify';
 
 export default defineConfig({
-    base: 'https://jacinto-nonobstetrical-elementarily.ngrok-free.dev', // 🔥 REQUIRED FOR HTTPS BUILD
-
     plugins: [
+        vue(),              // MUST come first
+        vuetify({ autoImport: true }), // Vuetify plugin AFTER Vue
         laravel({
             input: ['resources/js/app.js'],
             refresh: true,
         }),
-        vue(),
     ],
 
     resolve: {
         alias: {
             vue: 'vue/dist/vue.esm-bundler.js',
-        }
+        },
     },
 
     server: {
-        host: true,
-        port: 5173,
         hmr: {
-            host: 'localhost', // keep localhost for dev
+            host: 'localhost',
         },
     },
-})
+});

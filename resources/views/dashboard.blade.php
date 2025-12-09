@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <title>Shop Dashboard</title>
-    @vite(['resources/js/app.js'])
+    @vite(['resources/js/app.js']),''
 </head>
 <body>
     <script>

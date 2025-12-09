@@ -23,9 +23,10 @@ class WebhookController extends Controller
         Log::info("Webhook: Product Created", [
             'data' => $request->all()
         ]);
+        $data = json_decode($request->getContent(), true);
         event(new ProductWebhookReceived(
             $shop->id,
-            $payload
+            $data
         ));
         \Log::info("Event dispatched for shop {$shop->id}");
 
@@ -36,7 +37,9 @@ class WebhookController extends Controller
     {
         $shop = $request->shop;
         $payload = $request->all();
-
+         Log::info("Webhook: order Created", [
+            'data' => $request->all()
+        ]);
         $this->orders->saveFromWebhook($shop, $payload);
 
         return response('OK', 200);
